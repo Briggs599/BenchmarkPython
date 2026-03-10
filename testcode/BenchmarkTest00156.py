@@ -15,6 +15,7 @@ PURPOSE. See the GNU General Public License for more details.
   Created: 2025
 '''
 
+import ast
 from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -41,7 +42,7 @@ def init(app):
 
 		try:
 			RESPONSE += (
-				eval(bar)
+				str(ast.literal_eval(bar))
 			)
 		except:
 			RESPONSE += (

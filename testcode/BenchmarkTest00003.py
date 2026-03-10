@@ -44,10 +44,16 @@ def init(app):
 		bar = thing.doSomething(param)
 
 		import codecs
+		import os
 		import helpers.utils
+		from werkzeug.utils import secure_filename
 
 		try:
-			fileTarget = codecs.open(f'{helpers.utils.TESTFILES_DIR}/{bar}','r','utf-8')
+			safe_bar = secure_filename(bar)
+			file_path = os.path.join(helpers.utils.TESTFILES_DIR, safe_bar)
+			if os.path.commonpath([os.path.abspath(file_path), os.path.abspath(helpers.utils.TESTFILES_DIR)]) != os.path.abspath(helpers.utils.TESTFILES_DIR):
+				raise ValueError("Invalid path")
+			fileTarget = codecs.open(file_path, 'r', 'utf-8')
 
 			RESPONSE += (
 				f"Access to file: \'{escape_for_html(fileTarget.name)}\' created."

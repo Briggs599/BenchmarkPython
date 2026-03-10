@@ -15,7 +15,9 @@ PURPOSE. See the GNU General Public License for more details.
   Created: 2025
 '''
 
+import os
 from flask import redirect, url_for, request, make_response, render_template
+from werkzeug.utils import secure_filename
 from helpers.utils import escape_for_html
 
 def init(app):
@@ -41,7 +43,13 @@ def init(app):
 		import helpers.utils
 
 		try:
-			fileName = f'{helpers.utils.TESTFILES_DIR}/{bar}'
+			safeBar = secure_filename(bar)
+			fileName = os.path.join(helpers.utils.TESTFILES_DIR, safeBar)
+			# Validate the resolved path stays within TESTFILES_DIR
+			abs_testfiles_dir = os.path.abspath(helpers.utils.TESTFILES_DIR)
+			abs_filename = os.path.abspath(fileName)
+			if os.path.commonprefix([abs_filename, abs_testfiles_dir]) != abs_testfiles_dir:
+				raise IOError("Invalid path: attempted path traversal")
 			fd = open(fileName, 'wb')
 			RESPONSE += (
 				f'Now ready to write to file: {escape_for_html(fileName)}'

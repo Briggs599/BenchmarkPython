@@ -148,7 +148,7 @@ function submitParameterNamesForm(testcase) {
 
 function decodeEscapeSequence(html) {
     var txt = document.createElement("textarea");
-    txt.innerHTML = html;
+    txt.textContent = html;
     return txt.value;
 };
 

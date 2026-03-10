@@ -43,7 +43,7 @@ def init(app):
 			bar = param
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		import defusedxml.ElementTree as ET
 		import helpers.utils
 
 		if '\'' in bar:

@@ -42,7 +42,8 @@ def init(app):
 			bar = lst[0]
 
 		try:
-			exec(bar)
+			import ast
+			ast.literal_eval(bar)
 		except:
 			RESPONSE += (
 				f'Error executing statement \'{escape_for_html(bar)}\''

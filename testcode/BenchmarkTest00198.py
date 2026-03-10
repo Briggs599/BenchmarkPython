@@ -38,11 +38,11 @@ def init(app):
 		bar = "This should never happen" if (7*42) - num > 200 else param
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		from defusedxml.ElementTree import parse as ET_parse
 		import helpers.utils
 
 		try:
-			root = ET.parse(f'{helpers.utils.RES_DIR}/employees.xml')
+			root = ET_parse(f'{helpers.utils.RES_DIR}/employees.xml')
 			query = f"/Employees/Employee[@emplid=\'{bar}\']"
 			nodes = elementpath.select(root, query)
 			node_strings = []

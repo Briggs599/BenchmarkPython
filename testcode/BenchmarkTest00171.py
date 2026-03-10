@@ -41,9 +41,10 @@ def init(app):
 
 		import codecs
 		import helpers.utils
+		from werkzeug.utils import secure_filename
 
 		try:
-			fileTarget = codecs.open(f'{helpers.utils.TESTFILES_DIR}/{bar}','r','utf-8')
+			fileTarget = codecs.open(f'{helpers.utils.TESTFILES_DIR}/{secure_filename(bar)}','r','utf-8')
 
 			RESPONSE += (
 				f"Access to file: \'{escape_for_html(fileTarget.name)}\' created."

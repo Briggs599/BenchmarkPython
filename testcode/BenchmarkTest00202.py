@@ -38,7 +38,7 @@ def init(app):
 		bar = "This should never happen" if (7*42) - num > 200 else param
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		import defusedxml.ElementTree as ET
 		import helpers.utils
 
 		try:

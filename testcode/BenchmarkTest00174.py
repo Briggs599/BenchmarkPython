@@ -17,6 +17,7 @@ PURPOSE. See the GNU General Public License for more details.
 
 from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
+from werkzeug.utils import secure_filename
 
 def init(app):
 
@@ -46,7 +47,7 @@ def init(app):
 		fd = None
 
 		try:
-			fileName = f'{helpers.utils.TESTFILES_DIR}/{bar}'
+			fileName = f'{helpers.utils.TESTFILES_DIR}/{secure_filename(bar)}'
 			fd = open(fileName, 'rb')
 			RESPONSE += (
 				f'The beginning of file: \'{escape_for_html(fileName)}\' is:\n\n'

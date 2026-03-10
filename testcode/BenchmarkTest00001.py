@@ -41,10 +41,17 @@ def init(app):
 		bar = param
 
 		import codecs
+		import os
 		import helpers.utils
+		from werkzeug.utils import secure_filename
 
 		try:
-			fileTarget = codecs.open(f'{helpers.utils.TESTFILES_DIR}/{bar}','r','utf-8')
+			sanitized_filename = secure_filename(bar)
+			full_path = os.path.abspath(os.path.join(helpers.utils.TESTFILES_DIR, sanitized_filename))
+			base_dir = os.path.abspath(helpers.utils.TESTFILES_DIR)
+			if os.path.commonpath([base_dir, full_path]) != base_dir:
+				raise ValueError("Path traversal detected")
+			fileTarget = codecs.open(full_path,'r','utf-8')
 
 			RESPONSE += (
 				f"Access to file: \'{escape_for_html(fileTarget.name)}\' created."
