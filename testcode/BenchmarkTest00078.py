@@ -43,17 +43,17 @@ def init(app):
 		string9895 += 'snapes on a plane'
 		bar = string9895[4:-17]
 
-		import pickle
+		import json
 		import base64
 		import helpers.utils
 
 		helpers.utils.sharedstr = "no pickles to be seen here"
 
 		try:
-			unpickled = pickle.loads(base64.urlsafe_b64decode(bar))
+			unpickled = json.loads(base64.urlsafe_b64decode(bar))
 		except:
 			RESPONSE += (
-				'Unpickling failed!'
+				'Deserialization failed!'
 			)
 			return RESPONSE
 

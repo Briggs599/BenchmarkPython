@@ -43,7 +43,7 @@ def init(app):
 		bar = base64.b64decode(tmp).decode('utf-8')
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		from defusedxml import ElementTree as ET
 		import helpers.utils
 
 		if '\'' in bar:

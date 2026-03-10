@@ -17,6 +17,8 @@ PURPOSE. See the GNU General Public License for more details.
 
 from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
+from werkzeug.utils import secure_filename
+import os
 
 def init(app):
 
@@ -41,14 +43,18 @@ def init(app):
 
 		import helpers.utils
 
-		if '../' in bar:
-			RESPONSE += (
-				'File name must not contain \'../\''
-			)
+		safe_name = secure_filename(bar)
+		if not safe_name:
+			RESPONSE += 'Invalid file name'
+			return RESPONSE
+
+		full_path = os.path.abspath(os.path.join(helpers.utils.TESTFILES_DIR, safe_name))
+		if not full_path.startswith(os.path.abspath(helpers.utils.TESTFILES_DIR)):
+			RESPONSE += 'Path traversal detected'
 			return RESPONSE
 
 		try:
-			fileName = f'{helpers.utils.TESTFILES_DIR}/{bar}'
+			fileName = full_path
 			fd = open(fileName, 'wb')
 			RESPONSE += (
 				f'Now ready to write to file: {escape_for_html(fileName)}'

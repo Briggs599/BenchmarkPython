@@ -42,7 +42,7 @@ def init(app):
 		bar = map73565['keyA-73565']
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		import defusedxml.ElementTree as ET
 		import helpers.utils
 
 		try:

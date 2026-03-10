@@ -39,12 +39,12 @@ def init(app):
 		import lxml.etree
 		import helpers.utils
 
+		query = '/Employees/Employee[@emplid=$id]'
 		try:
 			fd = open(f'{helpers.utils.RES_DIR}/employees.xml', 'rb')
 			root = lxml.etree.parse(fd)
-			query = f'/Employees/Employee[@emplid=\'{bar}\']'
 			run_query = lxml.etree.XPath(query)
-			nodes = run_query(root)
+			nodes = run_query(root, id=bar)
 			node_strings = []
 			for node in nodes:
 				node_strings.append(' '.join([e.text for e in node]))

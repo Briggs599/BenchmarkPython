@@ -15,7 +15,9 @@ PURPOSE. See the GNU General Public License for more details.
   Created: 2025
 '''
 
+import os
 from flask import redirect, url_for, request, make_response, render_template
+from werkzeug.utils import secure_filename
 from helpers.utils import escape_for_html
 
 def init(app):
@@ -49,15 +51,19 @@ def init(app):
 		fileName = None
 		fd = None
 
-		if '../' in bar:
-			RESPONSE += (
-				'File name must not include \'../\''
-			)
-			return RESPONSE
+		bar = secure_filename(bar)
+		if not bar:
+			return "Invalid filename"
+
+		base_dir = os.path.abspath(helpers.utils.TESTFILES_DIR)
+		file_path = os.path.abspath(os.path.join(base_dir, bar))
+
+		if not file_path.startswith(base_dir):
+			return "Access denied: path outside allowed directory"
 
 		try:
-			fileName = f'{helpers.utils.TESTFILES_DIR}/{bar}'
-			fd = open(fileName, 'rb')
+			fileName = file_path
+			fd = open(file_path, 'rb')
 			RESPONSE += (
 				f'The beginning of file: \'{escape_for_html(fileName)}\' is:\n\n'
 				f'{escape_for_html(fd.read(1000).decode('utf-8'))}'

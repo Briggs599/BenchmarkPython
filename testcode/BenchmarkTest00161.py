@@ -37,7 +37,7 @@ def init(app):
 		bar = "This should never happen" if (7*42) - num > 200 else param
 
 		try:
-			exec(bar)
+			RESPONSE += escape_for_html(bar)
 		except:
 			RESPONSE += (
 				f'Error executing statement \'{escape_for_html(bar)}\''

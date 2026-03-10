@@ -41,7 +41,7 @@ def init(app):
 		import yaml
 
 		try:
-			yobj = yaml.load(bar, Loader=yaml.Loader)
+			yobj = yaml.safe_load(bar)
 
 			RESPONSE += (
 				yobj['text']

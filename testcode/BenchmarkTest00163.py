@@ -15,6 +15,7 @@ PURPOSE. See the GNU General Public License for more details.
   Created: 2025
 '''
 
+import ast
 from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -44,10 +45,13 @@ def init(app):
 			return RESPONSE
 
 		try:
-			exec(bar)
-		except:
+			# SECURITY FIX: Replaced exec() with ast.literal_eval() to prevent code injection.
+			# ast.literal_eval() only evaluates Python literal structures (strings, numbers,
+			# tuples, lists, dicts, booleans, None) and rejects arbitrary code execution.
+			ast.literal_eval(bar)
+		except (ValueError, SyntaxError):
 			RESPONSE += (
-				f'Error executing statement \'{escape_for_html(bar)}\''
+				f'Error evaluating expression \'{escape_for_html(bar)}\''
 			)
 
 		return RESPONSE

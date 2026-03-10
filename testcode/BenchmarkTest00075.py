@@ -50,10 +50,11 @@ def init(app):
 			return RESPONSE
 
 		try:
-			exec(bar)
-		except:
+			import ast
+			ast.literal_eval(bar)
+		except (ValueError, SyntaxError):
 			RESPONSE += (
-				f'Error executing statement \'{escape_for_html(bar)}\''
+				f'Error evaluating literal \'{escape_for_html(bar)}\''
 			)
 
 		return RESPONSE

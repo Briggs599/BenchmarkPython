@@ -45,7 +45,7 @@ def init(app):
 			bar = param
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		from defusedxml.ElementTree import parse
 		import helpers.utils
 
 		if '\'' in bar:
@@ -55,7 +55,7 @@ def init(app):
 			return RESPONSE
 
 		try:
-			root = ET.parse(f'{helpers.utils.RES_DIR}/employees.xml')
+			root = parse(f'{helpers.utils.RES_DIR}/employees.xml')
 			query = f"/Employees/Employee[@emplid=\'{bar}\']"
 			nodes = elementpath.select(root, query)
 			node_strings = []

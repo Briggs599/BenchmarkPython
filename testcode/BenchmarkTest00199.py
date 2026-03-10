@@ -36,11 +36,11 @@ def init(app):
 		bar = param
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		from defusedxml.ElementTree import parse as safe_parse
 		import helpers.utils
 
 		try:
-			root = ET.parse(f'{helpers.utils.RES_DIR}/employees.xml')
+			root = safe_parse(f'{helpers.utils.RES_DIR}/employees.xml')
 			nodes = elementpath.select(root, f"/Employees/Employee[@emplid=\'{bar.replace('\'', '&apos;')}\']")
 			node_strings = []
 			for node in nodes:

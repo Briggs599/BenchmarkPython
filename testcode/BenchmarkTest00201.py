@@ -39,7 +39,7 @@ def init(app):
 		bar = thing.doSomething(param)
 
 		import elementpath
-		import xml.etree.ElementTree as ET
+		import defusedxml.ElementTree as ET
 		import helpers.utils
 
 		try:

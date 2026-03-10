@@ -41,10 +41,10 @@ def init(app):
 			bar = param
 
 		try:
-			exec(bar)
-		except:
+			RESPONSE += escape_for_html(bar)
+		except Exception:
 			RESPONSE += (
-				f'Error executing statement \'{escape_for_html(bar)}\''
+				f'Error processing statement \'{escape_for_html(bar)}\''
 			)
 
 		return RESPONSE

@@ -38,19 +38,11 @@ def init(app):
 		else:
 			bar = param
 
-		import platform
 		import subprocess
 		import helpers.utils
 
-		argStr = ""
-		if platform.system() == "Windows":
-			argStr = "cmd.exe /c "
-		else:
-			argStr = "sh -c "
-		argStr += f"echo {bar}"
-
 		try:
-			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding="utf-8")
+			proc = subprocess.run(["/bin/echo", bar], capture_output=True, encoding="utf-8")
 
 			RESPONSE += (
 				helpers.utils.commandOutput(proc)
